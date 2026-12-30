@@ -1,0 +1,14 @@
+{
+  "name": "reelify-studio",
+  "version": "1.0.0",
+  "description": "Open-world 3D vertical reel studio powered by Three.js — Director Monitor, 150 camera presets, 28 animated caption styles, multitrack timeline, prop library, and 4K 9:16 export.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

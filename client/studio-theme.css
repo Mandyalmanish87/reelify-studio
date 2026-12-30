@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   Reelify Open World Reel Studio — Obsidian & Champagne-Gold Luxury UI Theme
+   Cohesive styling across Main Floating Dock, 3-Column Studio Workspace,
+   Script Panel, 9:16 Cinema Frame, Director Monitor, and FX Studio.
+   ========================================================================== */
+
+:root {
+  --st-bg: rgba(9, 12, 20, 0.88);
+  --st-bg-elev: rgba(16, 21, 34, 0.92);
+  --st-surface: rgba(255, 255, 255, 0.035);
+  --st-surface-hover: rgba(255, 255, 255, 0.075);
+  --st-border: rgba(255, 224, 166, 0.14);
+  --st-border-strong: rgba(242, 201, 119, 0.42);
+  --st-gold: #f2c977;
+  --st-gold-deep: #d69848;
+  --st-gold-soft: rgba(242, 201, 119, 0.16);
+  --st-text: #f6f1e6;
+  --st-muted: rgba(246, 241, 230, 0.56);
+  --st-red: #ff4f45;
+  --st-radius: 16px;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Custom Slim Obsidian Scrollbars (Kill ugly OS white bars) ---------- */
+#scriptPanel *,
+#directorMonitor *,
+#fxPanel *,
+#directorMonitor,
+#fxPanel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 201, 119, 0.28) transparent;
+}
+#scriptPanel *::-webkit-scrollbar,
+#directorMonitor *::-webkit-scrollbar,
+#fxPanel *::-webkit-scrollbar,
+#directorMonitor::-webkit-scrollbar,
+#fxPanel::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+#scriptPanel *::-webkit-scrollbar-track,
+#directorMonitor *::-webkit-scrollbar-track,
+#fxPanel *::-webkit-scrollbar-track,
+#directorMonitor::-webkit-scrollbar-track,
+#fxPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+#scriptPanel *::-webkit-scrollbar-thumb,
+#directorMonitor *::-webkit-scrollbar-thumb,
+#fxPanel *::-webkit-scrollbar-thumb,
+#directorMonitor::-webkit-scrollbar-thumb,
+#fxPanel::-webkit-scrollbar-thumb {
+  background: rgba(242, 201, 119, 0.26);
+  border-radius: 999px;
+}
+#scriptPanel *::-webkit-scrollbar-thumb:hover,
+#directorMonitor *::-webkit-scrollbar-thumb:hover,
+#fxPanel *::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 201, 119, 0.52);
+}
+
+/* ---------- Floating Main-Screen Top Dock (Clean Glass Pill Bar) ---------- */
+body:not(.reel-active) aside {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  max-width: calc(100vw - 32px) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 14, 22, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1px solid var(--st-border) !important;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  z-index: 12 !important;
+}
+
+body:not(.reel-active) aside button {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--st-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+  padding: 8px 15px !important;
+  font: 600 12px/1 'Inter', system-ui, sans-serif !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: none !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+body:not(.reel-active) aside button:hover {
+  background: var(--st-gold-soft) !important;
+  border-color: var(--st-border-strong) !important;
+  color: var(--st-gold) !important;
+  transform: translateY(-1px);
+}
+
+body:not(.reel-active) aside button.on,
+body:not(.reel-active) aside button[aria-pressed="true"] {
+  background: var(--st-gold-soft) !important;
+  border-color: rgba(242, 201, 119, 0.65) !important;
+  color: var(--st-gold) !important;
+}
+
+body:not(.reel-active) aside button#reelBtn {
+  background: linear-gradient(135deg, #f2c977 0%, #d69848 100%) !important;
+  border: 1px solid rgba(255, 232, 178, 0.65) !important;
+  color: #16100a !important;
+  font-weight: 700 !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 4px 16px rgba(242, 201, 119, 0.34) !important;
+}
+
+body:not(.reel-active) aside button#reelBtn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 22px rgba(242, 201, 119, 0.48) !important;
+  color: #16100a !important;
+}
+
+/* ---------- 3-Column Studio Panels: Layered Obsidian Glass ---------- */
+#scriptPanel,
+#directorMonitor,
+#fxPanel {
+  background: linear-gradient(168deg, rgba(16, 22, 36, 0.92) 0%, rgba(9, 13, 22, 0.95) 100%) !important;
+  border: 1px solid var(--st-border) !important;
+  border-radius: var(--st-radius) !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(242, 201, 119, 0.04) !important;
+}
+
+/* Bottom control bars — seamless matching glass deck */
+#scriptBar,
+#reelBar,
+#reelBarRight {
+  background: linear-gradient(180deg, rgba(18, 24, 38, 0.95) 0%, rgba(10, 14, 23, 0.97) 100%) !important;
+  border: 1px solid rgba(255, 224, 166, 0.18) !important;
+  border-radius: 13px !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ---------- 9:16 Cinema Frame Glow & Subtle Viewfinder Polish ---------- */
+#reelFrame {
+  border: 1px solid rgba(242, 201, 119, 0.36) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 0 9999px rgba(5, 7, 12, 0.91),
+    0 26px 80px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(242, 201, 119, 0.08) !important;
+}
+
+#reelFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 17px;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 15, 0.42) 0%, transparent 16%, transparent 66%, rgba(5, 8, 15, 0.62) 100%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(4, 6, 12, 0.4) 100%);
+  z-index: 0;
+}
+
+#reelBadge {
+  z-index: 2 !important;
+  font: 700 10px/1 'Inter', ui-monospace, monospace !important;
+  letter-spacing: 0.09em !important;
+}
+
+#reelBadge > span {
+  background: rgba(8, 12, 20, 0.58) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+#reelRecDot {
+  animation: stRecBlink 1.5s infinite ease-in-out;
+}
+@keyframes stRecBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+#reelSub {
+  z-index: 2 !important;
+  font: 800 clamp(14px, 2.35vh, 21px)/1.28 'Inter', Arial, sans-serif !important;
+  letter-spacing: -0.015em !important;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.92),
+    -1.5px -1.5px 0 rgba(0, 0, 0, 0.9),
+    1.5px -1.5px 0 rgba(0, 0, 0, 0.9),
+    -1.5px 1.5px 0 rgba(0, 0, 0, 0.9),
+    1.5px 1.5px 0 rgba(0, 0, 0, 0.9),
+    0 6px 20px rgba(0, 0, 0, 0.85) !important;
+}
+
+#reelSub mark {
+  color: #ffe36b !important;
+  text-shadow:
+    0 0 14px rgba(255, 227, 107, 0.36),
+    -1.5px -1.5px 0 rgba(0, 0, 0, 0.92),
+    1.5px -1.5px 0 rgba(0, 0, 0, 0.92),
+    -1.5px 1.5px 0 rgba(0, 0, 0, 0.92),
+    1.5px 1.5px 0 rgba(0, 0, 0, 0.92) !important;
+}
+
+/* ---------- Refined Script Cards (Clean, No Ugly Resize Handle Glare) ---------- */
+.sp-card {
+  background: rgba(255, 255, 255, 0.028) !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  border-radius: 11px !important;
+  padding: 9px 10px !important;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease !important;
+}
+.sp-card:hover {
+  background: rgba(255, 255, 255, 0.048) !important;
+  border-color: rgba(255, 224, 166, 0.22) !important;
+}
+.sp-card.active {
+  background: linear-gradient(135deg, rgba(242, 201, 119, 0.12) 0%, rgba(242, 201, 119, 0.04) 100%) !important;
+  border-color: rgba(242, 201, 119, 0.65) !important;
+  box-shadow: 0 6px 20px rgba(242, 201, 119, 0.1) !important;
+}
+.sp-live {
+  background: linear-gradient(135deg, #f2c977, #d69848) !important;
+  box-shadow: 0 2px 10px rgba(242, 201, 119, 0.35);
+}
+.sp-card textarea {
+  resize: none !important;
+  min-height: 50px !important;
+  line-height: 1.42 !important;
+  background: rgba(6, 9, 16, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease !important;
+}
+.sp-card textarea:focus {
+  border-color: rgba(242, 201, 119, 0.65) !important;
+  box-shadow: 0 0 0 2px rgba(242, 201, 119, 0.16) !important;
+  background: rgba(6, 9, 16, 0.88) !important;
+}
+
+/* ---------- Refined Director Metrics & Storyboard ---------- */
+.dm-metric {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.022) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: 11px !important;
+  padding: 8px 10px !important;
+}
+
+.dm-header h2 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  letter-spacing: -0.01em !important;
+}
+
+.dm-ctrl-btn {
+  transition: all 0.15s ease !important;
+}
+.dm-ctrl-btn:hover {
+  transform: translateY(-1px);
+}
+.dm-ctrl-btn.active {
+  background: linear-gradient(135deg, rgba(242, 201, 119, 0.24), rgba(214, 152, 72, 0.16)) !important;
+  border-color: rgba(242, 201, 119, 0.68) !important;
+  box-shadow: 0 3px 12px rgba(242, 201, 119, 0.14) !important;
+}
+
+.dm-sb-item {
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, 0.028) !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease !important;
+}
+.dm-sb-item:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 224, 166, 0.28) !important;
+}
+.dm-sb-item.active {
+  background: linear-gradient(135deg, rgba(242, 201, 119, 0.16) 0%, rgba(242, 201, 119, 0.06) 100%) !important;
+  border-color: rgba(242, 201, 119, 0.72) !important;
+  box-shadow: 0 4px 16px rgba(242, 201, 119, 0.14) !important;
+}
+
+/* ---------- Luxury Gold Range Sliders ---------- */
+#directorMonitor input[type="range"],
+#fxPanel input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  outline: none;
+  cursor: pointer;
+}
+#directorMonitor input[type="range"]::-webkit-slider-thumb,
+#fxPanel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe39a, #d69848);
+  border: 1.5px solid #16100a;
+  box-shadow: 0 0 10px rgba(242, 201, 119, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+#directorMonitor input[type="range"]::-webkit-slider-thumb:hover,
+#fxPanel input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 14px rgba(242, 201, 119, 0.85);
+}
+
+/* ---------- Clean Dark-Glass Select Dropdowns ---------- */
+#directorMonitor select {
+  background-color: rgba(8, 12, 20, 0.92) !important;
+  border: 1px solid rgba(242, 201, 119, 0.32) !important;
+  color: var(--st-text) !important;
+  border-radius: 8px !important;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#directorMonitor select:hover,
+#directorMonitor select:focus {
+  border-color: rgba(242, 201, 119, 0.68) !important;
+  box-shadow: 0 0 0 2px rgba(242, 201, 119, 0.14);
+}
+#directorMonitor select option,
+#directorMonitor select optgroup {
+  background: #0d121d;
+  color: #f6f1e6;
+}
+
+/* ---------- Subtle Hover Polish on Bottom Bars ---------- */
+#scriptBar button.primary {
+  background: linear-gradient(135deg, #f2c977, #d69848) !important;
+  border-color: rgba(255, 232, 178, 0.6) !important;
+  color: #16100a !important;
+  font-weight: 700 !important;
+}
+#scriptBar button.primary:hover {
+  filter: brightness(1.06);
+  color: #16100a !important;
+}
+#reelBarRight button.active {
+  background: linear-gradient(135deg, rgba(242, 201, 119, 0.24), rgba(214, 152, 72, 0.16)) !important;
+  border-color: rgba(242, 201, 119, 0.68) !important;
+  color: var(--st-gold) !important;
+}
+
+/* Subtle FX hover polish + Sleek Gold Pill Toggle Switches */
+.fx-chk {
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.fx-chk:hover {
+  background: rgba(242, 201, 119, 0.08) !important;
+  border-color: rgba(242, 201, 119, 0.28) !important;
+}
+#fxPanel input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 34px !important;
+  height: 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+#fxPanel input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d8d4ca;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
+#fxPanel input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #f2c977, #d69848) !important;
+  border-color: rgba(255, 232, 178, 0.72) !important;
+  box-shadow: 0 0 12px rgba(242, 201, 119, 0.36);
+}
+#fxPanel input[type="checkbox"]:checked::before {
+  transform: translateX(16px);
+  background: #16100a;
+}
+
+/* ---------- Smooth Panel & Tab Animations + Tactile Feedback ---------- */
+@keyframes stFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#directorMonitor:not([hidden]),
+#fxPanel:not([hidden]),
+#scriptPanel:not([hidden]) {
+  animation: stFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#directorMonitor button:active,
+#fxPanel button:active,
+#scriptPanel button:active,
+#reelBar button:active,
+#reelBarRight button:active,
+#scriptBar button:active {
+  transform: scale(0.96) !important;
+}
+
+/* Segmented Tabs inside Director Monitor */
+.dm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin: 10px 0 12px;
+  border-radius: 11px;
+  background: rgba(6, 9, 16, 0.65);
+  border: 1px solid rgba(255, 224, 166, 0.12);
+  flex-shrink: 0;
+}
+.dm-tab {
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(246, 241, 230, 0.64);
+  font: 600 11px/1 'Inter', system-ui, sans-serif;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.dm-tab:hover {
+  color: #fff6e0;
+  background: rgba(255, 255, 255, 0.05);
+}
+.dm-tab.active {
+  background: linear-gradient(135deg, rgba(242, 201, 119, 0.24), rgba(214, 152, 72, 0.16));
+  border-color: rgba(242, 201, 119, 0.58);
+  color: #f2c977;
+  box-shadow: 0 2px 10px rgba(242, 201, 119, 0.14);
+}
+.dm-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+  animation: stFadeUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dm-pane[hidden] {
+  display: none !important;
+}
+.dm-group {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+.dm-group-lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 9px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 230, 0.58);
+  margin-bottom: 7px;
+}
+
+/* Floating Studio Toast Notification */
+#studioToast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 40;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(12, 16, 26, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 201, 119, 0.48);
+  color: #fff6e0;
+  font: 600 11.5px/1.2 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(242, 201, 119, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+#studioToast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Expandable Script Textareas (zero nested scrollbars!) */
+.sp-card textarea {
+  overflow: hidden !important;
+}
+
+/* ---------- Mode 1 Floating "Shoot Scene Here" CTA (after Drop) ---------- */
+#shootHereBtn {
+  position: fixed;
+  top: 68px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  padding: 9px 19px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f2c977 0%, #d69848 100%);
+  border: 1px solid rgba(255, 236, 186, 0.78);
+  color: #16100a;
+  font: 700 12px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 20px rgba(242, 201, 119, 0.34);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+#shootHereBtn:hover {
+  transform: translateX(-50%) translateY(-1px) scale(1.03);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56), 0 0 26px rgba(242, 201, 119, 0.52);
+}
+#shootHereBtn[hidden] { display: none !important; }
+
+/* ---------- Studio Script Card Controls (Add / Name / Duration / Rec / Del) ---------- */
+.sp-add-mini {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 201, 119, 0.58);
+  background: rgba(242, 201, 119, 0.16);
+  color: #f2c977;
+  font: 700 9.5px/1 'Inter', sans-serif;
+  box-shadow: none;
+  cursor: pointer;
+}
+.sp-add-mini:hover {
+  background: linear-gradient(135deg, #f2c977, #d69848);
+  color: #16100a;
+}
+.sp-card-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-act-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(246, 241, 230, 0.72);
+  font: 700 10px/1 Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  cursor: pointer;
+}
+.sp-rec-btn:hover {
+  background: rgba(212, 56, 44, 0.3);
+  border-color: rgba(255, 95, 86, 0.75);
+  color: #ff6b61;
+}
+.sp-del-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.sp-meta-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.sp-loc-in {
+  flex: 1;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: rgba(246, 241, 230, 0.85) !important;
+  font: 600 10px/1.2 'Inter', sans-serif !important;
+}
+.sp-loc-in:focus {
+  outline: none;
+  border-color: rgba(242, 201, 119, 0.55) !important;
+  background: rgba(6, 9, 16, 0.8) !important;
+}
+.sp-dur-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 600 9.5px/1 ui-monospace, monospace;
+  color: #f2c977;
+  flex-shrink: 0;
+}
+.sp-dur-in {
+  width: 42px !important;
+  margin: 0 !important;
+  padding: 3px 4px !important;
+  border-radius: 6px !important;
+  background: rgba(6, 9, 16, 0.65) !important;
+  border: 1px solid rgba(242, 201, 119, 0.25) !important;
+  color: #f2c977 !important;
+  font: 600 9.5px/1.1 ui-monospace, monospace !important;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.sp-dur-in::-webkit-outer-spin-button,
+.sp-dur-in::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#reelBar button.recTxt {
+  width: auto !important;
+  padding: 0 7px !important;
+  font: 700 9.5px/1 'Inter', ui-monospace, monospace !important;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Gemini Voiceover Progress Bar (Director Monitor) ---------- */
+#dmAudioProgWrap {
+  margin-top: 7px;
+}
+#dmAudioProgWrap[hidden] {
+  display: none !important;
+}
+.dm-audio-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  border: 1px solid rgba(255, 224, 166, 0.14);
+}
+.dm-audio-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d69848 0%, #f2c977 55%, #ffe99d 100%);
+  box-shadow: 0 0 10px rgba(242, 201, 119, 0.45);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dm-audio-txt {
+  margin-top: 4px;
+  font: 600 9.5px/1.25 'Inter', ui-monospace, monospace;
+  color: rgba(246, 241, 230, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dmGenAudio:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ---------- Export Resolution Picker (#rbRes) ---------- */
+#rbRes {
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: rgba(242, 201, 119, 0.14);
+  border: 1px solid rgba(242, 201, 119, 0.45);
+  color: #f2c977;
+  font: 700 9.5px/1 'Inter', ui-monospace, monospace;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+#rbRes option {
+  background: #0d121d;
+  color: #f6f1e6;
+}
+
+/* ---------- 4-Tab Director Strip + Visual Captions Style Studio ---------- */
+.dm-tabs-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+.dm-tabs-4 .dm-tab {
+  font-size: 10px !important;
+  padding: 0 2px !important;
+}
+.dm-cap-pane {
+  overflow: hidden !important;
+  padding-right: 0 !important;
+}
+.dm-cap-shell {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+.dm-cap-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+.dm-cap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dm-cap-head strong {
+  font: 700 13px/1 'Inter', sans-serif;
+  color: #fff6e0;
+}
+.dm-cap-cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 9px;
+}
+.dm-cap-cats button {
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(246, 241, 230, 0.65);
+  font: 600 9.5px/1 'Inter', sans-serif;
+  box-shadow: none;
+  border: 0;
+}
+.dm-cap-cats button.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff6e0;
+}
+.dm-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  padding-bottom: 6px;
+}
+.dm-cap-card {
+  height: 62px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.dm-cap-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(242, 201, 119, 0.45);
+}
+.dm-cap-card.active {
+  border-color: #f2c977;
+  box-shadow: 0 0 0 1px rgba(242, 201, 119, 0.45), 0 6px 18px rgba(242, 201, 119, 0.2);
+}
+.dm-cap-card span {
+  line-height: 1;
+  white-space: nowrap;
+}
+.dm-cap-empty {
+  grid-column: span 2;
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 10.5px;
+  color: rgba(246, 241, 230, 0.56);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+}
+.dm-cap-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dm-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dm-swatches button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+.dm-swatches button.active {
+  border-color: #f2c977;
+  box-shadow: 0 0 0 2px rgba(242, 201, 119, 0.45);
+  transform: scale(1.1);
+}
+.dm-cap-rail {
+  flex: 0 0 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 11px;
+  background: rgba(6, 9, 16, 0.72);
+  border: 1px solid rgba(255, 224, 166, 0.12);
+  align-self: stretch;
+}
+.dm-cap-rail button {
+  width: 100%;
+  padding: 7px 2px;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(246, 241, 230, 0.6);
+  font: 600 8.5px/1.15 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: none;
+  border: 1px solid transparent;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dm-cap-rail button .ico {
+  font-size: 13px;
+  line-height: 1;
+}
+.dm-cap-rail button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff6e0;
+}
+.dm-cap-rail button.active {
+  background: rgba(242, 201, 119, 0.18);
+  border-color: rgba(242, 201, 119, 0.48);
+  color: #f2c977;
+}
+
+/* ---------- Full Pro Captions Controls (Animate tiles, Font/Outline/Shadow, Toggles) ---------- */
+.dm-cap-sublbl {
+  font: 700 9.5px/1.2 'Inter', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 230, 0.56);
+  margin-bottom: 6px;
+}
+.dm-anim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.dm-anim-tile {
+  height: 52px;
+  padding: 5px 3px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(246, 241, 230, 0.8);
+  font: 600 9px/1.15 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.dm-anim-tile .ai {
+  font-size: 14px;
+  line-height: 1;
+}
+.dm-anim-tile:hover {
+  border-color: rgba(242, 201, 119, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+}
+.dm-anim-tile.active {
+  border-color: #f2c977;
+  background: rgba(242, 201, 119, 0.18);
+  color: #f2c977;
+}
+.dm-num-in {
+  width: 48px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 2px 4px !important;
+  border-radius: 6px !important;
+  background: rgba(6, 9, 16, 0.82) !important;
+  border: 1px solid rgba(255, 224, 166, 0.25) !important;
+  color: #f2c977 !important;
+  font: 700 10.5px/1 ui-monospace, monospace !important;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.dm-ico-btn {
+  flex: 1;
+  min-width: 24px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(246, 241, 230, 0.82);
+  font: 700 10px/1 'Inter', sans-serif;
+  box-shadow: none;
+}
+.dm-ico-btn.active {
+  border-color: #f2c977;
+  background: rgba(242, 201, 119, 0.2);
+  color: #f2c977;
+}
+.dm-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 3px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 9, 16, 0.72);
+  font: 600 9.5px/1 ui-monospace, monospace;
+  color: rgba(246, 241, 230, 0.85);
+  cursor: pointer;
+}
+.dm-color-pill input[type="color"],
+.dm-mini-col {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+.dm-switch-row,
+.dm-row-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 10.5px/1.2 'Inter', sans-serif;
+  color: rgba(246, 241, 230, 0.82);
+}
+.dm-pill-chk {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 30px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease;
+}
+.dm-pill-chk::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.dm-pill-chk:checked {
+  background: linear-gradient(135deg, #f2c977, #d69848) !important;
+  border-color: rgba(255, 232, 178, 0.72) !important;
+}
+.dm-pill-chk:checked::before {
+  transform: translateX(14px);
+  background: #16100a;
+}
+
+/* ==========================================================================
+   Professional 4-Pane Desktop NLE Workspace (DaVinci / Premiere Pro Grid)
+   Left: Script Panel | Center: 9:16 Live Monitor | Right: Director Inspector
+   Bottom Dock: Multitrack Timeline | Bottom Baseline: Unified Transport Bar
+   ========================================================================== */
+body.reel-active {
+  --nle-gap: 8px;
+  --nle-bar-h: 44px;
+  --nle-sp-w: clamp(230px, 19vw, 285px);
+  --nle-dm-w: clamp(350px, 30vw, 470px);
+  --nle-tl-h: 0px;
+  --nle-upper-bottom: calc(8px + var(--nle-bar-h) + var(--nle-gap) + var(--nle-tl-h) + (var(--nle-gap) * 1));
+}
+body.reel-active.reel-tl-open {
+  --nle-tl-h: 212px;
+}
+body.reel-active.reel-tl-collapsed {
+  --nle-tl-h: 34px;
+}
+body.reel-active:not(.reel-split) {
+  --nle-dm-w: 0px;
+}
+
+/* Left Pane — Script & Scene List */
+body.reel-active #scriptPanel {
+  top: 8px !important;
+  left: 8px !important;
+  bottom: var(--nle-upper-bottom) !important;
+  width: var(--nle-sp-w) !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 224, 166, 0.16) !important;
+  background: rgba(11, 15, 24, 0.96) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Right Pane — Director Monitor & FX Studio */
+body.reel-active.reel-split #directorMonitor,
+body.reel-active.reel-split #fxPanel {
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  bottom: var(--nle-upper-bottom) !important;
+  width: var(--nle-dm-w) !important;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 224, 166, 0.16) !important;
+  background: rgba(11, 15, 24, 0.96) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48) !important;
+  z-index: 15 !important;
+}
+
+/* Center Stage — Exact Locked 9:16 Monitor (NEVER covered or collapsed!) */
+body.reel-active #reelMask {
+  position: fixed !important;
+  top: 8px !important;
+  left: calc(8px + var(--nle-sp-w) + 8px) !important;
+  right: calc(8px + var(--nle-dm-w) + 8px) !important;
+  bottom: var(--nle-upper-bottom) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 224, 166, 0.12) !important;
+  background: transparent !important;
+  z-index: 8 !important;
+}
+body.reel-active:not(.reel-split) #reelMask {
+  right: 8px !important;
+}
+body.reel-active #reelFrame {
+  --stage-h: calc(100vh - var(--nle-upper-bottom) - 20px);
+  --stage-w: calc(100vw - var(--nle-sp-w) - var(--nle-dm-w) - 44px);
+  --rf-h: min(var(--stage-h), calc(var(--stage-w) * 16 / 9));
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  height: max(180px, var(--rf-h)) !important;
+  width: calc(max(180px, var(--rf-h)) * 9 / 16) !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-shrink: 0 !important;
+  aspect-ratio: 9 / 16 !important;
+  border: 2px solid rgba(242, 201, 119, 0.52) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 0 0 9999px rgba(7, 10, 16, 0.94),
+    0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden !important;
+}
+
+/* Bottom Dock — Multitrack Timeline */
+body.reel-active #multitrackTimeline {
+  left: 8px !important;
+  right: 8px !important;
+  bottom: calc(8px + var(--nle-bar-h) + 6px) !important;
+  height: var(--nle-tl-h) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(242, 201, 119, 0.28) !important;
+}
+body.reel-active.reel-tl-collapsed #multitrackTimeline {
+  height: 34px !important;
+}
+
+/* Unified Bottom Baseline Transport Bar (3 panes aligned on exact same row) */
+body.reel-active #scriptPanelBar {
+  left: 8px !important;
+  bottom: 8px !important;
+  width: var(--nle-sp-w) !important;
+  height: var(--nle-bar-h) !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body.reel-active #reelBar {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: 8px !important;
+  height: var(--nle-bar-h) !important;
+  border-radius: 10px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body.reel-active #reelBarRight {
+  right: 8px !important;
+  left: auto !important;
+  bottom: 8px !important;
+  height: var(--nle-bar-h) !important;
+  border-radius: 10px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Prevent Director inner grids from overflowing narrow right column */
+body.reel-active #directorMonitor {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+body.reel-active #directorMonitor .dm-body,
+body.reel-active #directorMonitor .dm-card {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Compact screen fallback (< 960px) */
+@media (max-width: 960px) {
+  body.reel-active {
+    --nle-sp-w: 0px;
+    --nle-dm-w: min(320px, 46vw);
+  }
+  body.reel-active #scriptPanel,
+  body.reel-active #scriptPanelBar {
+    display: none !important;
+  }
+  body.reel-active #reelMask {
+    left: 8px !important;
+  }
+}
+

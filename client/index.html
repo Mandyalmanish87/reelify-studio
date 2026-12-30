@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080b0c" />
+  <title>Reelify Studio — Open-World 3D Reel Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Permanent+Marker&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="studio-theme.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080b0c;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #f2f4ee;
+    }
+    body > canvas:not([id]) {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #menu {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(12, 16, 18, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    #menu button {
+      border: 0;
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: 700 12px/1 'Inter', sans-serif;
+      background: transparent;
+      color: #e6eee9;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #menu button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    #menu button#reelBtn {
+      background: #c8ff45;
+      color: #080b0c;
+    }
+    #hud {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 12;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(10, 14, 16, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font: 600 11px/1.3 'Inter', sans-serif;
+      color: rgba(242, 244, 238, 0.78);
+      pointer-events: none;
+    }
+    body.reel-active #menu,
+    body.reel-active #hud {
+      display: none !important;
+    }
+    #labels { display: none !important; }
+  </style>
+</head>
+<body>
+  <aside id="menu">
+    <button id="reelBtn" type="button">Reel</button>
+    <button id="dropChar" type="button">Drop</button>
+    <button id="directorBtn" type="button">Director</button>
+    <button id="fxBtn" type="button">FX</button>
+    <button id="day" type="button">Night</button>
+  </aside>
+  <div id="hud">Drag to orbit · Scroll to zoom · WASD to explore · Click <b>Reel</b> to open Reelify Studio</div>
+  <div id="labels" hidden></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="open-world.js"></script>
+  <script src="subtitle-styles.js"></script>
+  <script src="director.js"></script>
+  <script src="drop.js"></script>
+  <script src="fx-studio.js"></script>
+  <script src="cine-presets.js"></script>
+  <script src="prop-catalog.js"></script>
+  <script src="prop-pbr-engine.js"></script>
+  <script src="prop-factory.js"></script>
+  <script src="prop-browser.js"></script>
+  <script src="comedy-reel.js"></script>
+  <script src="auto-props.js"></script>
+  <script src="cinematic-look.js"></script>
+  <script src="script-panel.js"></script>
+  <script src="prop-gizmo.js"></script>
+  <script src="timeline-editor.js"></script>
+  <script src="reelify-shell.js"></script>
+</body>
+</html>
